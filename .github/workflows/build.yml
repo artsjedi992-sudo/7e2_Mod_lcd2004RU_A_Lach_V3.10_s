@@ -23,7 +23,7 @@ jobs:
       - name: Prepare sketch
         run: |
           mkdir -p build/7e2_Mod_lcd2004RU_A_Lach_V3.10_s
-          cp 7e2_Mod_lcd2004RU_A_Lach_V3.10_s.ino build/7e2_Mod_lcd2004RU_A_Lach_V3.10_s/
+          cp ./*.ino build/7e2_Mod_lcd2004RU_A_Lach_V3.10_s/
           cp LiquidCrystalRus.h LiquidCrystalRus.cpp build/7e2_Mod_lcd2004RU_A_Lach_V3.10_s/
 
       - name: Compile for Arduino Mega 2560
