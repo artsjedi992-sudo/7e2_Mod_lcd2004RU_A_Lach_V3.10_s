@@ -1,0 +1,39 @@
+name: Build Arduino Mega HEX
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Arduino CLI
+        uses: arduino/setup-arduino-cli@v2
+
+      - name: Install Mega core
+        run: |
+          arduino-cli core update-index
+          arduino-cli core install arduino:avr
+
+      - name: Prepare sketch
+        run: |
+          mkdir -p build/sketch
+          cp 7e2_Mod_lcd2004RU_A_Lach_V3.10_s.ino build/sketch/
+          cp LiquidCrystalRus.h LiquidCrystalRus.cpp build/sketch/
+
+      - name: Compile for Arduino Mega 2560
+        run: |
+          arduino-cli compile --fqbn arduino:avr:mega --warnings all --output-dir build/hex build/sketch
+
+      - name: Upload HEX artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Arduino-Mega-2560-HEX
+          path: build/hex/*.hex
+          if-no-files-found: error
+          retention-days: 30
