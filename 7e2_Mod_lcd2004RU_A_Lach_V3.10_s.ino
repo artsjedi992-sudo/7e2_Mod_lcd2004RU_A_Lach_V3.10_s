@@ -817,9 +817,9 @@ void setup()
   lcd.setCursor(0, 0);
   lcd.print("  www.chipmaker.ru  ");
   lcd.setCursor(0, 1);
-  lcd.print(" Система управления ");
+  lcd.print(" Control System "); // RU: Система управления | BG: Система за управление
   lcd.setCursor(0, 2);
-  lcd.print("  токарным станком  ");
+  lcd.print("  Lathe  "); // RU: токарным станком | BG: Струг
   lcd.setCursor(0, 3);
   lcd.print("       7e2 V3.10_s");
   
