@@ -117,7 +117,7 @@ void Print()
         {
          lcd.setCursor(0, 0);
          //lcd.print(" ПРОИЗВОЛЬНЫЙ УГОЛ  ");
-         lcd.print(" random ANGLE "); //для отладки // RU: ПРОИЗВОЛЬНЫЙ УГОЛ | BG: Произволен ъгъл
+         lcd.print(" Random ANGLE "); //для отладки // RU: ПРОИЗВОЛЬНЫЙ УГОЛ | BG: Произволен ъгъл
          lcd.setCursor(19, 0); //для отладки
          lcd.print (presetUgol); //для отладки
          lcd.setCursor(0, 1);
@@ -312,7 +312,7 @@ void Print()
              snprintf(LCD_Row_4, 3, "%2d", Ph);
              lcd.print(LCD_Row_4);
              lcd.setCursor(0, 2); 
-             lcd.print("Thread Hod:  "); // RU: Ход резьбы: | BG: Ход на резбата
+             lcd.print("Thread Xod:  "); // RU: Ход резьбы: | BG: Ход на резбата
              snprintf(LCD_Row_5, 5, "%1d.%02d", Thstep_mm/100, Thstep_mm%100);
              lcd.print(LCD_Row_5);
              lcd.print("mm");  // RU: мм | BG: мм
@@ -333,10 +333,10 @@ void Print()
        if  (OTSKOK_Z < REBOUND_Z || TENSION_Z > 1)  
            {
             lcd.setCursor(8, 0);
-            lcd.print("\2  Synchronous *");} // RU: Синхрон | BG: Синхронно
+            lcd.print("\2  Synchron *");} // RU: Синхрон | BG: Синхронно
             else{
             lcd.setCursor(8, 0);
-            lcd.print("\2  Synchronous  ");           // RU: Синхрон | BG: Синхронно
+            lcd.print("\2  Synchron  ");           // RU: Синхрон | BG: Синхронно
             }
             lcd.setCursor(8, 1);      
             lcd.print(" Feed:"); // RU: Подача: | BG: Подаване:
@@ -382,7 +382,7 @@ void Print()
               lcd.setCursor(0, 1);
               lcd.print("                    ");
               lcd.setCursor(0, 2);
-              lcd.print("Release \3        "); // RU: Ослабление | BG: Отпускане
+              lcd.print("Relakse \3        "); // RU: Ослабление | BG: Отпускане
               lcd.setCursor(0, 3);
               lcd.print("Z Tension:  \4");  // RU: натяга Z: | BG: Натягане по Z
               snprintf(LCD_Row_9, 16, " %2ld.%02dmm", abs(TENSION_Z_mm/100), abs(TENSION_Z_mm%100));
@@ -397,7 +397,7 @@ void Print()
           if (SelectMenu == 1) 
            {
             lcd.setCursor(8, 0);
-            lcd.print("\2  Asynchronous "); // RU: Асинхрон | BG: Асинхронно
+            lcd.print("\2  Asynchron "); // RU: Асинхрон | BG: Асинхронно
             lcd.setCursor(8, 1);      
             lcd.print(" Feed: "); // RU: Подача | BG: Подаване
             snprintf(LCD_Row_2, 4, "%3d", aFeed_mm);
@@ -405,7 +405,7 @@ void Print()
             lcd.setCursor(8, 2);
             lcd.print(" Cycles:  "); // RU: Циклов: | BG: Цикли:
             lcd.setCursor(8, 3); 
-            lcd.print(" R Cut Depth:"); // RU: Съём R: | BG: Дълбочина на снемане R
+            lcd.print(" R CutDepth:"); // RU: Съём R: | BG: Дълбочина на снемане R
             snprintf(LCD_Row_4, 5, "%1d.%02d", Ap/100, Ap%100);
             lcd.print(LCD_Row_4);
 
@@ -566,7 +566,7 @@ void Print()
                  DlinaC = (long)(((long long)Ap * 20000LL * (long long)Pass_Total + (long long)(Ratio_Denom / 2ULL)) / (long long)Ratio_Denom); // ИЗМЕНЕНО: убрано "long DlinaC ="
                 }
                lcd.setCursor(0, 1);  
-               lcd.print("Internal KoHyc Length"); // RU: Дл.вн.кон. | BG: Дължина на вътрешния конус
+               lcd.print("IntKoHycLen"); // RU: Дл.вн.кон. | BG: Дължина на вътрешния конус
                snprintf(LCD_Row_8, 5, "%3d.", DlinaC/100);
                lcd.print(LCD_Row_8);
                snprintf(LCD_Row_9, 3, "%02d",  DlinaC%100);
@@ -678,7 +678,7 @@ void Print()
                long long temp = (long long)Ap * Cs_Divisor + ((long long)Ap * Cm_Divisor + 5000LL) / 10000LL;
                long DlinaC = (long)((temp * Pass_Total + 1LL) / 2LL);  // +1 для округления   
                lcd.setCursor(0, 1);  
-               lcd.print("Internal KoHyc Length"); // RU: Дл.вн.кон. | BG: Дължина на вътрешния конус
+               lcd.print("IntKoHycLen"); // RU: Дл.вн.кон. | BG: Дължина на вътрешния конус
                snprintf(LCD_Row_8, 5, "%3d.", DlinaC/100);
                lcd.print(LCD_Row_8);
                snprintf(LCD_Row_9, 3, "%02d",  DlinaC%100);
