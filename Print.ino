@@ -271,7 +271,7 @@ void Print()
        }
 
       lcd.setCursor(8, 1);
-      lcd.print(" Шаг: "); 
+      lcd.print(" Pitch: "); // RU: Шаг | BG: Стъпка 
       lcd.setCursor(14, 1);       
       snprintf(LCD_Row_2, 7, "%s", Thread_Info[Thread_Step].Thread_Print);  
       lcd.print(LCD_Row_2);
@@ -312,7 +312,7 @@ void Print()
              snprintf(LCD_Row_4, 3, "%2d", Ph);
              lcd.print(LCD_Row_4);
              lcd.setCursor(0, 2); 
-             lcd.print("Thread Hod:   ");  // RU: Ход резьбы: | BG: Ход на резбата
+             lcd.print("Thread Lead:  "); // RU: Ход резьбы: | BG: Ход на резбата
              snprintf(LCD_Row_5, 5, "%1d.%02d", Thstep_mm/100, Thstep_mm%100);
              lcd.print(LCD_Row_5);
              lcd.print("mm");  // RU: мм | BG: мм
@@ -360,14 +360,14 @@ void Print()
              break;
         case Sub_Mode_Feed_Man:             
              lcd.setCursor(0, 0);      
-             lcd.print(" Ручной ");
+             lcd.print(" Manual "); // RU: Ручной | BG: Ръчен режим
              lcd.setCursor(18, 2);
              snprintf(LCD_Row_3, 3, "%2d", Pass_Total);
              lcd.print(LCD_Row_3);            
              break;
         case Sub_Mode_Feed_Ext:
              lcd.setCursor(0, 0);      
-             lcd.print(" Наружн ");
+             lcd.print(" External "); // RU: Наружный | BG: Външен режим
              lcd.setCursor(18, 2);
              snprintf(LCD_Row_3, 3, "%2d", Pass_Total-Pass_Nr+1);
              lcd.print(LCD_Row_3);           
@@ -376,7 +376,7 @@ void Print()
          }
               else if (SelectMenu == 2){
               lcd.setCursor(0, 0);
-              lcd.print("Z Otskok: \1\2"); // RU: Отскок Z: | BG: Отдръпване по Z
+              lcd.print("Z Rebound: \1\2"); // RU: Отскок Z: | BG: Отдръпване по Z
               snprintf(LCD_Row_8, 16, " %2ld.%02dmm", abs(OTSKOK_Z_mm/100), abs(OTSKOK_Z_mm%100));
               lcd.print(LCD_Row_8);  
               lcd.setCursor(0, 1);
@@ -399,7 +399,7 @@ void Print()
             lcd.setCursor(8, 0);
             lcd.print("\2  Asynchronous "); // RU: Асинхрон | BG: Асинхронно
             lcd.setCursor(8, 1);      
-            lcd.print(" Подача: ");
+            lcd.print(" Feed: "); // RU: Подача | BG: Подаване
             snprintf(LCD_Row_2, 4, "%3d", aFeed_mm);
             lcd.print(LCD_Row_2);
             lcd.setCursor(8, 2);
@@ -420,14 +420,14 @@ void Print()
              break;
         case Sub_Mode_aFeed_Man:
              lcd.setCursor(0, 0);      
-             lcd.print(" Ручной ");
+             lcd.print(" Manual "); // RU: Ручной | BG: Ръчен режим
              lcd.setCursor(18, 2);
              snprintf(LCD_Row_3, 3, "%2d", Pass_Total);
              lcd.print(LCD_Row_3);           
              break;
         case Sub_Mode_aFeed_Ext:
              lcd.setCursor(0, 0);      
-             lcd.print(" Наружн ");
+             lcd.print(" External "); // RU: Наружный | BG: Външен режим
              lcd.setCursor(18, 2);
              snprintf(LCD_Row_3, 3, "%2d", Pass_Total-Pass_Nr+1);
              lcd.print(LCD_Row_3);               
@@ -479,7 +479,7 @@ void Print()
              lcd.print(LCD_Row_1);
              }
             lcd.setCursor(15, 0);
-            lcd.print("KoHyc");                                   // RU: Конус | BG: Конус
+            lcd.print("Cone"); // RU: Конус | BG: Конус                                   // RU: Конус | BG: Конус
             lcd.setCursor(8, 1);      
             lcd.print(" Feed:"); // RU: Подача: | BG: Подаване:
             snprintf(LCD_Row_2, 5, "%1d.%02d", Feed_mm/100, Feed_mm%100);
@@ -519,7 +519,7 @@ void Print()
            else if (SelectMenu == 2)
            {
             lcd.setCursor(0, 0);
-            lcd.print("KoHyc < "); // RU: Конус < | BG: Ляв конус
+            lcd.print("Cone < "); // RU: Конус < | BG: Ляв конус
             lcd.setCursor(8, 0);
             if (presetUgol == 0)
             {
@@ -536,7 +536,7 @@ void Print()
              lcd.setCursor(16, 0);
             lcd.print("  \1\2");  
             lcd.setCursor(0, 2);
-            lcd.print("KoHyc Thread        \3 "); // RU: Коническая | BG: Конична резба
+            lcd.print("Taper Thread        \3 "); // RU: Коническая | BG: Конична резба
             if (ConL_Thr_flag == true){
             lcd.setCursor(0, 1);
             lcd.print("  Thread Mode   ");   // RU: В режиме резьба | BG: В режим резбонарязване
@@ -566,7 +566,7 @@ void Print()
                  DlinaC = (long)(((long long)Ap * 20000LL * (long long)Pass_Total + (long long)(Ratio_Denom / 2ULL)) / (long long)Ratio_Denom); // ИЗМЕНЕНО: убрано "long DlinaC ="
                 }
                lcd.setCursor(0, 1);  
-               lcd.print("    Internal KoHyc Length");      // RU: Дл.вн.кон. | BG: Дължина на вътрешния конус
+               lcd.print("Internal Cone Length"); // RU: Дл.вн.кон. | BG: Дължина на вътрешния конус
                snprintf(LCD_Row_8, 5, "%3d.", DlinaC/100);
                lcd.print(LCD_Row_8);
                snprintf(LCD_Row_9, 3, "%02d",  DlinaC%100);
@@ -602,7 +602,7 @@ void Print()
              lcd.print(LCD_Row_1);
              }
             lcd.setCursor(15, 0);
-            lcd.print("KoHyc");                                   // RU: Конус | BG: Конус
+            lcd.print("Cone"); // RU: Конус | BG: Конус                                   // RU: Конус | BG: Конус
             lcd.setCursor(8, 1);      
             lcd.print(" Feed:"); // RU: Подача: | BG: Подаване:
             snprintf(LCD_Row_2, 5, "%1d.%02d", Feed_mm/100, Feed_mm%100);
@@ -646,7 +646,7 @@ void Print()
            else if (SelectMenu == 2)
            {
             lcd.setCursor(0, 0);
-            lcd.print("KoHyc > "); // RU: Конус > | BG: Десен конус
+            lcd.print("Cone > "); // RU: Конус > | BG: Десен конус
             lcd.setCursor(8, 0);
             if (presetUgol == 0)
             {
@@ -663,7 +663,7 @@ void Print()
              lcd.setCursor(16, 0);
             lcd.print("  \1\2");  
             lcd.setCursor(0, 2);
-            lcd.print("KoHyc Thread        \3 "); // RU: Коническая | BG: Конична резба
+            lcd.print("Taper Thread        \3 "); // RU: Коническая | BG: Конична резба
             if (ConR_Thr_flag == true){
             lcd.setCursor(0, 1);
             lcd.print("  Thread Mode   ");  // RU: В режиме резьба | BG: В режим резбонарязване
@@ -678,7 +678,7 @@ void Print()
                long long temp = (long long)Ap * Cs_Divisor + ((long long)Ap * Cm_Divisor + 5000LL) / 10000LL;
                long DlinaC = (long)((temp * Pass_Total + 1LL) / 2LL);  // +1 для округления   
                lcd.setCursor(0, 1);  
-               lcd.print("    Internal KoHyc Length");      // RU: Дл.вн.кон. | BG: Дължина на вътрешния конус
+               lcd.print("Internal Cone Length"); // RU: Дл.вн.кон. | BG: Дължина на вътрешния конус
                snprintf(LCD_Row_8, 5, "%3d.", DlinaC/100);
                lcd.print(LCD_Row_8);
                snprintf(LCD_Row_9, 3, "%02d",  DlinaC%100);
