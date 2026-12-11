@@ -308,16 +308,16 @@ void Print()
              snprintf(LCD_Row_3, 3, "%2d", PASS_FINISH + Pass_Fin);
              lcd.print(LCD_Row_3);
              lcd.setCursor(0, 1);
-             lcd.print("MultiStartThread  : \3\4 "); // RU: Колич заходов: | BG: Брой заходи на резбата
+             lcd.print("MultStartThread  : \3\4 "); // RU: Колич заходов: | BG: Брой заходи на резбата
              snprintf(LCD_Row_4, 3, "%2d", Ph);
              lcd.print(LCD_Row_4);
              lcd.setCursor(0, 2); 
-             lcd.print("Thread Xod:  "); // RU: Ход резьбы: | BG: Ход на резбата
+             lcd.print("Thread Xod: "); // RU: Ход резьбы: | BG: Ход на резбата
              snprintf(LCD_Row_5, 5, "%1d.%02d", Thstep_mm/100, Thstep_mm%100);
              lcd.print(LCD_Row_5);
              lcd.print("mm");  // RU: мм | BG: мм
              lcd.setCursor(0, 3);
-             lcd.print("Thread Step:   ");         // RU: Шаг резьбы: | BG: Стъпка на резбата
+             lcd.print("Thread Step: ");         // RU: Шаг резьбы: | BG: Стъпка на резбата
              snprintf(LCD_Row_6, 7, "%s", Thread_Info[Thread_Step].Thread_Print);  
              lcd.print(LCD_Row_6);
     
@@ -333,10 +333,10 @@ void Print()
        if  (OTSKOK_Z < REBOUND_Z || TENSION_Z > 1)  
            {
             lcd.setCursor(8, 0);
-            lcd.print("\2  Synchron *");} // RU: Синхрон | BG: Синхронно
+            lcd.print("\2  Synchr *");} // RU: Синхрон | BG: Синхронно
             else{
             lcd.setCursor(8, 0);
-            lcd.print("\2  Synchron  ");           // RU: Синхрон | BG: Синхронно
+            lcd.print("\2  Synchr  ");           // RU: Синхрон | BG: Синхронно
             }
             lcd.setCursor(8, 1);      
             lcd.print(" Feed:"); // RU: Подача: | BG: Подаване:
@@ -345,7 +345,7 @@ void Print()
             lcd.setCursor(8, 2);
             lcd.print(" Cycles:  "); // RU: Циклов: | BG: Цикли:
             lcd.setCursor(8, 3); 
-            lcd.print(" Cut Depth \6:"); // RU: Съём: | BG: Дълбочина на снемане
+            lcd.print(" CutDepth \6:"); // RU: Съём: | BG: Дълбочина на снемане
             snprintf(LCD_Row_4, 5, "%1d.%02d", Ap/100, Ap%100);
             lcd.print(LCD_Row_4); 
                   
@@ -353,7 +353,7 @@ void Print()
       {
         case Sub_Mode_Feed_Int:
              lcd.setCursor(0, 0);      
-             lcd.print(" Internal  "); // RU: Внутр | BG: Вътрешна обработка / резба
+             lcd.print(" Inter  "); // RU: Внутр | BG: Вътрешна обработка / резба
              lcd.setCursor(18, 2);
              snprintf(LCD_Row_3, 3, "%2d", Pass_Total-Pass_Nr+1);
              lcd.print(LCD_Row_3);     
@@ -397,7 +397,7 @@ void Print()
           if (SelectMenu == 1) 
            {
             lcd.setCursor(8, 0);
-            lcd.print("\2  Asynchron "); // RU: Асинхрон | BG: Асинхронно
+            lcd.print("\2  Asynchr "); // RU: Асинхрон | BG: Асинхронно
             lcd.setCursor(8, 1);      
             lcd.print(" Feed: "); // RU: Подача | BG: Подаване
             snprintf(LCD_Row_2, 4, "%3d", aFeed_mm);
@@ -405,7 +405,7 @@ void Print()
             lcd.setCursor(8, 2);
             lcd.print(" Cycles:  "); // RU: Циклов: | BG: Цикли:
             lcd.setCursor(8, 3); 
-            lcd.print(" R CutDepth:"); // RU: Съём R: | BG: Дълбочина на снемане R
+            lcd.print("RCutDepth:"); // RU: Съём R: | BG: Дълбочина на снемане R
             snprintf(LCD_Row_4, 5, "%1d.%02d", Ap/100, Ap%100);
             lcd.print(LCD_Row_4);
 
@@ -413,7 +413,7 @@ void Print()
       {
         case Sub_Mode_aFeed_Int:
              lcd.setCursor(0, 0);      
-             lcd.print(" Internal  "); // RU: Внутр | BG: Вътрешна обработка / резба
+             lcd.print(" Inter  "); // RU: Внутр | BG: Вътрешна обработка / резба
              lcd.setCursor(18, 2);
              snprintf(LCD_Row_3, 3, "%2d", Pass_Total-Pass_Nr+1);
              lcd.print(LCD_Row_3);            
@@ -427,7 +427,7 @@ void Print()
              break;
         case Sub_Mode_aFeed_Ext:
              lcd.setCursor(0, 0);      
-             lcd.print(" External "); // RU: Наружный | BG: Външен режим
+             lcd.print("External "); // RU: Наружный | BG: Външен режим
              lcd.setCursor(18, 2);
              snprintf(LCD_Row_3, 3, "%2d", Pass_Total-Pass_Nr+1);
              lcd.print(LCD_Row_3);               
@@ -437,12 +437,12 @@ void Print()
         else if (SelectMenu == 2)
             {
              lcd.setCursor(0, 0);
-             lcd.print("Current Angle:"); // RU: Текущий угол: | BG: Текущ ъгъл:
+             lcd.print("CurrentAngle:"); // RU: Текущий угол: | BG: Текущ ъгъл:
              snprintf(LCD_Row_2, 7, "%3ld.%01ld", Spindle_Angle/1000, Spindle_Angle%1000/100);
              lcd.print(LCD_Row_2);
              lcd.print("\5");                           
              lcd.setCursor(0, 1);
-             lcd.print("Divide Circle By:"); // RU: Делим круг на: | BG: Разделяне на окръжността на:
+             lcd.print("DivideCircle By:"); // RU: Делим круг на: | BG: Разделяне на окръжността на:
              snprintf(LCD_Row_1, 5,"%3d " , Total_Tooth);
              lcd.print(LCD_Row_1);
              lcd.print("\3\4");                           
@@ -487,7 +487,7 @@ void Print()
             lcd.setCursor(8, 2);
             lcd.print(" Cycles:  "); // RU: Циклов: | BG: Цикли:
             lcd.setCursor(8, 3); 
-            lcd.print(" Cut Depth \6:"); // RU: Съём: | BG: Дълбочина на снемане
+            lcd.print(" CutDepth \6:"); // RU: Съём: | BG: Дълбочина на снемане
             snprintf(LCD_Row_4, 5, "%1d.%02d", Ap/100, Ap%100);
             lcd.print(LCD_Row_4); 
       
@@ -495,7 +495,7 @@ void Print()
       {
         case Sub_Mode_Cone_Int:
              lcd.setCursor(0, 0);      
-             lcd.print("Internal <"); // RU: Внутр < | BG: Вътрешен конус наляво
+             lcd.print("Intern <"); // RU: Внутр < | BG: Вътрешен конус наляво
              lcd.setCursor(18, 2);
              snprintf(LCD_Row_3, 3, "%2d", Pass_Total-Pass_Nr+1);
              lcd.print(LCD_Row_3);         
@@ -509,7 +509,7 @@ void Print()
              break;
         case Sub_Mode_Cone_Ext:
              lcd.setCursor(0, 0);      
-             lcd.print("External <"); // RU: Наружн< | BG: Външен конус наляво
+             lcd.print("Extern <"); // RU: Наружн< | BG: Външен конус наляво
              lcd.setCursor(18, 2);
              snprintf(LCD_Row_3, 3, "%2d", Pass_Total-Pass_Nr+1);
              lcd.print(LCD_Row_3);          
@@ -610,7 +610,7 @@ void Print()
             lcd.setCursor(8, 2);
             lcd.print(" Cycles:  "); // RU: Циклов: | BG: Цикли:
             lcd.setCursor(8, 3); 
-            lcd.print(" Cut Depth \6:"); // RU: Съём: | BG: Дълбочина на снемане
+            lcd.print(" CutDepth \6:"); // RU: Съём: | BG: Дълбочина на снемане
             snprintf(LCD_Row_4, 5, "%1d.%02d", Ap/100, Ap%100);
             lcd.print(LCD_Row_4);  
             
@@ -625,7 +625,7 @@ void Print()
              break;
         case Sub_Mode_Cone_Ext:
              lcd.setCursor(0, 0);      
-             lcd.print("External >"); // RU: Наружн> | BG: Външен конус надясно
+             lcd.print("Extern >"); // RU: Наружн> | BG: Външен конус надясно
              lcd.setCursor(18, 2);
              snprintf(LCD_Row_3, 3, "%2d", Pass_Total-Pass_Nr+1);
              lcd.print(LCD_Row_3);        
@@ -637,7 +637,7 @@ void Print()
             lcd.setCursor(0, 0);
              lcd.print("                    ");
              lcd.setCursor(0, 1);     
-             lcd.print("Mode NotPossible!  "); // RU: Режим невозможен! | BG: Режимът е невъзможен!
+             lcd.print("Mode NotPossible! "); // RU: Режим невозможен! | BG: Режимът е невъзможен!
              lcd.setCursor(0, 2);
              lcd.print("                    ");
              lcd.setCursor(0, 3);
@@ -663,12 +663,12 @@ void Print()
              lcd.setCursor(16, 0);
             lcd.print("  \1\2");  
             lcd.setCursor(0, 2);
-            lcd.print("KoHyc Thread        \3 "); // RU: Коническая | BG: Конична резба
+            lcd.print("KoHyc Thread      \3 "); // RU: Коническая | BG: Конична резба
             if (ConR_Thr_flag == true){
             lcd.setCursor(0, 1);
-            lcd.print("  Thread Mode   ");  // RU: В режиме резьба | BG: В режим резбонарязване
+            lcd.print("  Thread Mode  ");  // RU: В режиме резьба | BG: В режим резбонарязване
             lcd.setCursor(0, 3);
-            lcd.print("Thread: ON    \4 ");} // RU: резьба: Вкл | BG: Резба: включена
+            lcd.print("Thread: ON   \4 ");} // RU: резьба: Вкл | BG: Резба: включена
             else
             {             
              if ((Sub_Mode_Cone == Sub_Mode_Cone_Int) || ( Sub_Mode_Cone == Sub_Mode_Cone_Ext))
@@ -706,7 +706,7 @@ void Print()
         if (Raz == 1) // режим шара
         {  
          lcd.setCursor(0, 0);
-         lcd.print("Sphere \6"); // RU: ШАР | BG: Сфера / сферична обработка
+         lcd.print("Sphe \6"); // RU: ШАР | BG: Сфера / сферична обработка
          snprintf(LCD_Row_1, 5, "%2ld.%01ld", Sph_R_mm * 2 / 100, Sph_R_mm * 2 / 10 %10);
          lcd.print(LCD_Row_1);
          lcd.print("mm"); // RU: мм | BG: мм
@@ -750,15 +750,15 @@ void Print()
           if (Sub_Mode_Sphere == Sub_Mode_Sphere_Man)
           {  
              lcd.setCursor(12, 0);
-             lcd.print(" mm\6 Manual"); // RU: Руч | BG: Ръчно
+             lcd.print(" mm\6 Manl"); // RU: Руч | BG: Ръчно
           }
           else if (Sub_Mode_Sphere == Sub_Mode_Sphere_Ext)
           {  
              lcd.setCursor(12, 0);
-             lcd.print( " mm\6 Auto"); // RU: Авт | BG: Автоматично
+             lcd.print( " mm\6 ABT"); // RU: Авт | BG: Автоматично
           }
           lcd.setCursor(8, 2);
-          lcd.print(" Pitch  \6:");  // RU: Шаг: | BG: Стъпка на резбата:
+          lcd.print(" Pitch \6:");  // RU: Шаг: | BG: Стъпка на резбата:
           snprintf(LCD_Row_3, 5, "%1d.%02d", Ap/100, Ap%100);
           lcd.print(LCD_Row_3);
           lcd.setCursor(8, 3);
@@ -777,7 +777,7 @@ void Print()
          lcd.print(LCD_Row_1);
          lcd.print("mm"); // RU: мм | BG: мм
          lcd.setCursor(0, 1);
-         lcd.print("Step Along Z: "); // RU: Шаг по оси Z: | BG: Стъпка по оста Z
+         lcd.print("StepAlong Z:"); // RU: Шаг по оси Z: | BG: Стъпка по оста Z
          snprintf(LCD_Row_2, 5, "%1d.%02d", Cutting_Width/100, Cutting_Width%100);
          lcd.print(LCD_Row_2);
          lcd.print("mm");  // RU: мм | BG: мм
@@ -804,7 +804,7 @@ void Print()
                        
 
                            lcd.setCursor(0, 0);
-                           lcd.print("    Current Angle    "); // RU: Текущий угол | BG: Текущ ъгъл
+                           lcd.print("  Current Angle  "); // RU: Текущий угол | BG: Текущ ъгъл
                            lcd.setCursor(0, 1);
                            lcd.print("       ");
                            snprintf(LCD_Row_2, 9, "%3ld.%01ld", Spindle_Angle/1000, Spindle_Angle%1000/100);
@@ -813,7 +813,7 @@ void Print()
                            lcd.setCursor(0, 2);   
                            lcd.print("                    "); 
                            lcd.setCursor(0, 3);
-                           lcd.print("Reset with Select Button");                         // RU: Сброс кнопкой Селект | BG: Нулиране с бутона Select
+                           lcd.print("Rst with OK Button");                         // RU: Сброс кнопкой Селект | BG: Нулиране с бутона Select
                   
                          
                           } 
