@@ -345,7 +345,7 @@ void Print()
             lcd.setCursor(8, 2);
             lcd.print(" Cycles:  "); // RU: Циклов: | BG: Цикли:
             lcd.setCursor(8, 3); 
-            lcd.print(" CutDep\6:"); // RU: Съём: | BG: Дълбочина на снемане
+            lcd.print(" CutDe\6:"); // RU: Съём: | BG: Дълбочина на снемане
             snprintf(LCD_Row_4, 5, "%1d.%02d", Ap/100, Ap%100);
             lcd.print(LCD_Row_4); 
                   
@@ -405,7 +405,7 @@ void Print()
             lcd.setCursor(8, 2);
             lcd.print(" Cycles:  "); // RU: Циклов: | BG: Цикли:
             lcd.setCursor(8, 3); 
-            lcd.print("RCutDep:"); // RU: Съём R: | BG: Дълбочина на снемане R
+            lcd.print("RCutD:"); // RU: Съём R: | BG: Дълбочина на снемане R
             snprintf(LCD_Row_4, 5, "%1d.%02d", Ap/100, Ap%100);
             lcd.print(LCD_Row_4);
 
@@ -487,7 +487,7 @@ void Print()
             lcd.setCursor(8, 2);
             lcd.print(" Cycles:  "); // RU: Циклов: | BG: Цикли:
             lcd.setCursor(8, 3); 
-            lcd.print(" CutDep \6:"); // RU: Съём: | BG: Дълбочина на снемане
+            lcd.print(" CutDe\6:"); // RU: Съём: | BG: Дълбочина на снемане
             snprintf(LCD_Row_4, 5, "%1d.%02d", Ap/100, Ap%100);
             lcd.print(LCD_Row_4); 
       
@@ -536,7 +536,7 @@ void Print()
              lcd.setCursor(16, 0);
             lcd.print("  \1\2");  
             lcd.setCursor(0, 2);
-            lcd.print("KoHyc Thread        \3 "); // RU: Коническая | BG: Конична резба
+            lcd.print("KoHyc Thread      \3 "); // RU: Коническая | BG: Конична резба
             if (ConL_Thr_flag == true){
             lcd.setCursor(0, 1);
             lcd.print("  Thread Mode   ");   // RU: В режиме резьба | BG: В режим резбонарязване
@@ -610,7 +610,7 @@ void Print()
             lcd.setCursor(8, 2);
             lcd.print(" Cycles:  "); // RU: Циклов: | BG: Цикли:
             lcd.setCursor(8, 3); 
-            lcd.print(" CutDep \6:"); // RU: Съём: | BG: Дълбочина на снемане
+            lcd.print(" CutDe\6:"); // RU: Съём: | BG: Дълбочина на снемане
             snprintf(LCD_Row_4, 5, "%1d.%02d", Ap/100, Ap%100);
             lcd.print(LCD_Row_4);  
             
@@ -663,7 +663,7 @@ void Print()
              lcd.setCursor(16, 0);
             lcd.print("  \1\2");  
             lcd.setCursor(0, 2);
-            lcd.print("KoHyc Thread    \3 "); // RU: Коническая | BG: Конична резба
+            lcd.print("KoHyc Thread  \3 "); // RU: Коническая | BG: Конична резба
             if (ConR_Thr_flag == true){
             lcd.setCursor(0, 1);
             lcd.print("  Thread Mode  ");  // RU: В режиме резьба | BG: В режим резбонарязване
@@ -755,7 +755,7 @@ void Print()
           else if (Sub_Mode_Sphere == Sub_Mode_Sphere_Ext)
           {  
              lcd.setCursor(12, 0);
-             lcd.print( " mm\6 Auto"); // RU: Авт | BG: Автоматично
+             lcd.print( " mm\6 Aut"); // RU: Авт | BG: Автоматично
           }
           lcd.setCursor(8, 2);
           lcd.print(" Pitch \6:");  // RU: Шаг: | BG: Стъпка на резбата:
