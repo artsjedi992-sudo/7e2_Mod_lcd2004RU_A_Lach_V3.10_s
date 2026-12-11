@@ -312,7 +312,7 @@ void Print()
              snprintf(LCD_Row_4, 3, "%2d", Ph);
              lcd.print(LCD_Row_4);
              lcd.setCursor(0, 2); 
-             lcd.print("Thread Xod: "); // RU: Ход резьбы: | BG: Ход на резбата
+             lcd.print("Thread Xod:   "); // RU: Ход резьбы: | BG: Ход на резбата
              snprintf(LCD_Row_5, 5, "%1d.%02d", Thstep_mm/100, Thstep_mm%100);
              lcd.print(LCD_Row_5);
              lcd.print("mm");  // RU: мм | BG: мм
@@ -345,7 +345,7 @@ void Print()
             lcd.setCursor(8, 2);
             lcd.print(" Cycles:  "); // RU: Циклов: | BG: Цикли:
             lcd.setCursor(8, 3); 
-            lcd.print(" CutDepth \6:"); // RU: Съём: | BG: Дълбочина на снемане
+            lcd.print(" CutDepth\6:"); // RU: Съём: | BG: Дълбочина на снемане
             snprintf(LCD_Row_4, 5, "%1d.%02d", Ap/100, Ap%100);
             lcd.print(LCD_Row_4); 
                   
