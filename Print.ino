@@ -77,16 +77,16 @@ void Print()
          (Mode == Mode_Thread  && SelectMenu == 3))
    {
          lcd.setCursor(0, 0);
-         lcd.print("   Enter Diameter    "); // RU: Ввод диаметра | BG: Въвеждане на диаметър
+         lcd.print("   Enter Diameter  "); // RU: Ввод диаметра | BG: Въвеждане на диаметър
          lcd.setCursor(0, 1);
          lcd.print("Detail"); // RU: заготовки | BG: Заготовка
          lcd.setCursor(0, 2);
          lcd.print("\3\4                  ");
          lcd.setCursor(0, 3);
          if (MSize_X_mm <= 0)
-         lcd.print(" Diameter    "); // RU: Диаметр | BG: Диаметър
+         lcd.print(" Diameter  "); // RU: Диаметр | BG: Диаметър
          else 
-         lcd.print(" Diameter   -");  // RU: Диаметр | BG: Диаметър
+         lcd.print(" Diameter -");  // RU: Диаметр | BG: Диаметър
          snprintf(LCD_Row_7, 7, "%3ld.%02d", abs(MSize_X_mm/100), abs(MSize_X_mm%100));
          lcd.print(LCD_Row_7);
          lcd.print("mm");   // RU: мм | BG: мм
