@@ -481,7 +481,7 @@ void Print()
             lcd.setCursor(15, 0);
             lcd.print("KoHyc");                                  
             lcd.setCursor(8, 1);      
-            lcd.print(" Feed :    "); 
+            lcd.print(" Feed : "); //lcd.print(" Feed :    "); 
             snprintf(LCD_Row_2, 5, "%1d.%02d", Feed_mm/100, Feed_mm%100);
             lcd.print(LCD_Row_2);
             lcd.setCursor(8, 2);
@@ -604,7 +604,7 @@ void Print()
             lcd.setCursor(15, 0);
             lcd.print("KoHyc");                                  
             lcd.setCursor(8, 1);      
-            lcd.print(" Feed :    ");
+            lcd.print(" Feed : ");//lcd.print(" Feed :    "); 
             snprintf(LCD_Row_2, 5, "%1d.%02d", Feed_mm/100, Feed_mm%100);
             lcd.print(LCD_Row_2);
             lcd.setCursor(8, 2);
@@ -711,7 +711,7 @@ void Print()
          lcd.print(LCD_Row_1);
          lcd.print("mm");
          lcd.setCursor(8, 1);      
-         lcd.print(" Feed :    ");
+         lcd.print(" Feed : ");//lcd.print(" Feed :    "); 
          snprintf(LCD_Row_2, 5, "%1d.%02d", Feed_mm/100, Feed_mm%100);
          lcd.print(LCD_Row_2);
          
@@ -743,7 +743,7 @@ void Print()
          snprintf(LCD_Row_1, 5, "%3ld", Raz_R);
          lcd.print(LCD_Row_1);
          lcd.setCursor(8, 1);      
-         lcd.print(" Feed :    ");
+         lcd.print(" Feed : ");//lcd.print(" Feed :    "); 
          snprintf(LCD_Row_2, 5, "%1d.%02d", Feed_mm/100, Feed_mm%100);
          lcd.print(LCD_Row_2);
          
