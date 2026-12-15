@@ -755,7 +755,7 @@ void Print()
           else if (Sub_Mode_Sphere == Sub_Mode_Sphere_Ext)
           {  
              lcd.setCursor(12, 0);
-             lcd.print( " мм\6 Авт");
+             lcd.print(" mm\6 Aut");
           }
           lcd.setCursor(8, 2);
           lcd.print(" Pit  \6:"); 
